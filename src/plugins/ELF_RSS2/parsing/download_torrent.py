@@ -7,7 +7,10 @@ from nonebot.log import logger
 
 from ..config import config
 from ..parsing.utils import get_summary
-from ..pikpak_offline import pikpak_offline_download
+try:
+    from ..pikpak_offline import pikpak_offline_download
+except (ImportError, TypeError):
+    pikpak_offline_download = None  # Python 3.9 compatibility
 from ..qbittorrent_download import start_down
 from ..rss_class import Rss
 from ..utils import convert_size, get_bot, get_torrent_b16_hash, send_msg
@@ -62,6 +65,9 @@ async def pikpak_offline(
     创建pikpak 离线下载任务
     下载到 config.pikpak_download_path/rss.name or find rss.pikpak_path_rex
     """
+    if pikpak_offline_download is None:
+        logger.warning("PikPak 功能不可用 (需要 Python 3.10+)")
+        return []
     download_infos = []
     for tmp in item["links"]:
         if (

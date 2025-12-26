@@ -18,7 +18,11 @@ from .cache_manage import (
     write_item,
 )
 from .check_update import check_update, get_item_date
-from .download_torrent import down_torrent, pikpak_offline
+try:
+    from .download_torrent import down_torrent, pikpak_offline
+except ImportError:
+    from .download_torrent import down_torrent
+    pikpak_offline = None
 from .handle_html_tag import handle_html_tag
 from .handle_images import handle_img
 from .handle_translation import handle_translation
